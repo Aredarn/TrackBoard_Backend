@@ -1009,7 +1009,7 @@ namespace TrackBoard.Data.Migrations
                         .HasColumnType("character varying(20)")
                         .HasColumnName("fuel_type");
 
-                    b.Property<int>("Horsepower")
+                    b.Property<int?>("Horsepower")
                         .HasColumnType("integer")
                         .HasColumnName("horsepower");
 
@@ -1063,7 +1063,7 @@ namespace TrackBoard.Data.Migrations
                         .HasColumnType("timestamp with time zone")
                         .HasColumnName("updated_at");
 
-                    b.Property<double>("Weight")
+                    b.Property<double?>("Weight")
                         .HasColumnType("double precision")
                         .HasColumnName("weight");
 

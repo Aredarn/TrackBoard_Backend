@@ -110,4 +110,30 @@ public class CarTests(TrackBoardApiFactory factory) : TrackProTestBase(factory)
             "/api/v1/drag/leaderboard?metric=ZeroToHundred", Json))!;
         drag.Entries.Single().Vehicle.Id.ShouldBe(car);
     }
+
+    [Fact]
+    public async Task A_car_with_only_its_make_model_and_year_is_accepted_and_races_in_no_class()
+    {
+        var (client, _) = await DriverAsync();
+        var car = Guid.NewGuid();
+        var (status, saved) = await PutAsync<VehicleResponse>(client, $"/api/v1/vehicles/{car}", new
+        {
+            manufacturer = "Lexus",
+            model = "IS 200",
+            year = 2002,
+            engineType = "Inline-6",
+            drivetrain = "RWD",
+            fuelType = "Petrol",
+            tireType = "Street",
+            transmission = "Manual",
+        });
+
+        status.ShouldBe(HttpStatusCode.Created);
+        (saved!.Horsepower, saved.Weight).ShouldBe((null, null));
+
+        await UploadSessionAsync(client, DragSession(car, "ZeroToHundred", 9_500));
+        var page = await CarAsync(car);
+        page.CarClass.ShouldBeNull();
+        page.DragBests.ShouldHaveSingleItem().TimeMs.ShouldBe(9_500);
+    }
 }

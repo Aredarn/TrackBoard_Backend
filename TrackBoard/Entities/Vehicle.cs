@@ -15,13 +15,14 @@ public class Vehicle : BaseEntity
 
     public string EngineType { get; set; } = string.Empty;
 
-    public int Horsepower { get; set; }
+    /// <summary>Null when the driver didn't give it.</summary>
+    public int? Horsepower { get; set; }
 
     /// <summary>Nm.</summary>
     public int? Torque { get; set; }
 
-    /// <summary>kg.</summary>
-    public double Weight { get; set; }
+    /// <summary>kg. Null when the driver didn't give it.</summary>
+    public double? Weight { get; set; }
 
     /// <summary>km/h.</summary>
     public double? TopSpeed { get; set; }

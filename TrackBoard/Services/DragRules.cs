@@ -30,14 +30,14 @@ public static class DragRules
     /// The class of a car, from horsepower per tonne. Null when the garage entry has no usable
     /// power or weight: such a car ranks overall but in no class.
     /// </summary>
-    public static DragClass? ClassOf(int horsepower, double weightKg)
+    public static DragClass? ClassOf(int? horsepower, double? weightKg)
     {
-        if (horsepower <= 0 || weightKg <= 0)
+        if (horsepower is not > 0 || weightKg is not > 0)
         {
             return null;
         }
 
-        return (horsepower / (weightKg / 1000)) switch
+        return (horsepower.Value / (weightKg.Value / 1000)) switch
         {
             < 100 => DragClass.D,
             < 150 => DragClass.C,
