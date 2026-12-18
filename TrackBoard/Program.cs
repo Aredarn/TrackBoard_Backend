@@ -15,6 +15,7 @@ using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.Net.Http.Headers;
+using Npgsql;
 using Scalar.AspNetCore;
 using TrackBoard.Auth;
 using TrackBoard.Caching;
@@ -38,6 +39,15 @@ if (string.IsNullOrWhiteSpace(connectionString))
     throw new InvalidOperationException(
         "No 'Default' connection string. Set ConnectionStrings__Default in the environment.");
 }
+
+// The runtime image has no libgssapi_krb5. With GSS encryption on "Prefer" (Npgsql's default)
+// the driver tries to load that library when it opens a connection and the process dies with
+// "Cannot load library libgssapi_krb5.so.2" (a restart loop on Render). Supabase is reached
+// over TLS with a password, so GSS is never needed.
+connectionString = new NpgsqlConnectionStringBuilder(connectionString)
+{
+    GssEncryptionMode = GssEncryptionMode.Disable,
+}.ConnectionString;
 
 builder.Services
     .AddOptions<JwtOptions>()
