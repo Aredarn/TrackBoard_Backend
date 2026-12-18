@@ -364,7 +364,7 @@ public class BackupTests(BackupApiFactory factory) : TrackProTestBase(factory), 
         await PutAsync<BackupSettingsResponse>(
             client, "/api/v1/me/backup/settings", new { schemaVersion = 1, data = new { units = "metric" } });
 
-        (await client.DeleteAsync("/api/v1/me")).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+        (await DeleteAccountAsync(client)).StatusCode.ShouldBe(HttpStatusCode.NoContent);
 
         _storage.Deleted.ShouldContain(first);
         _storage.Deleted.ShouldContain(second);
@@ -453,6 +453,6 @@ public class BackupWithoutStorageTests(TrackBoardApiFactory factory) : TrackProT
         var export = await client.GetFromJsonAsync<JsonElement>("/api/v1/me/export", Json);
         export.GetProperty("backup").GetProperty("sessions").GetArrayLength().ShouldBe(0);
 
-        (await client.DeleteAsync("/api/v1/me")).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+        (await DeleteAccountAsync(client)).StatusCode.ShouldBe(HttpStatusCode.NoContent);
     }
 }

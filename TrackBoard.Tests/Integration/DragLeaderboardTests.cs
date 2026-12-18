@@ -275,7 +275,7 @@ public class DragLeaderboardTests(TrackBoardApiFactory factory) : TrackProTestBa
         await UploadSessionAsync(client, DragSession(await CarAsync(client), [Result("ZeroToHundred", 7_000)]));
         Only(await BoardAsync(CreateClient(), "?limit=100"), auth.User.Id).ShouldHaveSingleItem();
 
-        (await client.DeleteAsync("/api/v1/me")).StatusCode.ShouldBe(HttpStatusCode.NoContent);
+        (await DeleteAccountAsync(client)).StatusCode.ShouldBe(HttpStatusCode.NoContent);
 
         Only(await BoardAsync(CreateClient(), "?limit=100"), auth.User.Id).ShouldBeEmpty();
     }
