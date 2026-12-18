@@ -10,9 +10,9 @@ public record VehicleResponse(
     string Model,
     int Year,
     string EngineType,
-    int Horsepower,
+    int? Horsepower,
     int? Torque,
-    double Weight,
+    double? Weight,
     double? TopSpeed,
     double? Acceleration,
     string Drivetrain,
@@ -45,13 +45,13 @@ public record CreateVehicleRequest
     public string EngineType { get; init; } = string.Empty;
 
     [Range(0, 5000)]
-    public int Horsepower { get; init; }
+    public int? Horsepower { get; init; }
 
     [Range(0, 5000)]
     public int? Torque { get; init; }
 
     [Range(0.1, 10000)]
-    public double Weight { get; init; }
+    public double? Weight { get; init; }
 
     [Range(0, 1000)]
     public double? TopSpeed { get; init; }
@@ -100,13 +100,13 @@ public record UpdateVehicleRequest
     public string EngineType { get; init; } = string.Empty;
 
     [Range(0, 5000)]
-    public int Horsepower { get; init; }
+    public int? Horsepower { get; init; }
 
     [Range(0, 5000)]
     public int? Torque { get; init; }
 
     [Range(0.1, 10000)]
-    public double Weight { get; init; }
+    public double? Weight { get; init; }
 
     [Range(0, 1000)]
     public double? TopSpeed { get; init; }
