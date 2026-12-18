@@ -14,7 +14,7 @@
     <PackageReference Include="Microsoft.Extensions.Diagnostics.HealthChecks.EntityFrameworkCore" Version="10.0.16" />
     <!-- Direct pin: AspNetCore.OpenApi 10.0.10 still pulls Microsoft.OpenApi 2.0.0, which has
          a high-severity advisory (GHSA-v5pm-xwqc-g5wc). 2.11.0 is the fixed latest 2.x. -->
-    <PackageReference Include="Microsoft.OpenApi" Version="3.11.1" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.13.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
